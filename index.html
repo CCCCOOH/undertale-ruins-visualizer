@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UNDERTALE OST 005 — Ruins | Music Visualizer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-theme="ruins">
+  <canvas id="visualizer"></canvas>
+  <div class="scanlines" id="scanlines"></div>
+
+  <!-- Top HUD -->
+  <header class="hud-top">
+    <div class="track-badge">
+      <span class="save-star">✦</span>
+      <div class="track-meta">
+        <div class="track-subtitle">UNDERTALE OST · 005</div>
+        <h1 class="track-title" id="trackTitle">Ruins</h1>
+      </div>
+    </div>
+
+    <div class="telemetry" aria-label="Audio frequency telemetry">
+      <div class="meter">
+        <span class="meter-label">BASS</span>
+        <div class="meter-bar"><div class="meter-fill" id="meterBass"></div></div>
+      </div>
+      <div class="meter">
+        <span class="meter-label">MID</span>
+        <div class="meter-bar"><div class="meter-fill" id="meterMid"></div></div>
+      </div>
+      <div class="meter">
+        <span class="meter-label">HIGH</span>
+        <div class="meter-bar"><div class="meter-fill" id="meterHigh"></div></div>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <label class="pixel-btn" title="加载本地音频文件">
+        <span>+ AUDIO</span>
+        <input type="file" id="fileInput" accept="audio/*,video/mp4" hidden />
+      </label>
+      <button class="pixel-btn" id="btnScanlines" title="切换复古扫描线">CRT: ON</button>
+      <button class="pixel-btn" id="btnFullscreen" title="全屏 (F)">FULL</button>
+    </div>
+  </header>
+
+  <!-- Start Overlay -->
+  <div class="start-overlay" id="startOverlay">
+    <div class="start-card">
+      <div class="pixel-heart-icon" aria-hidden="true"></div>
+      <p class="start-quote">* (The shadow of the ruins looms above, filling you with determination.)</p>
+      <button class="start-btn" id="startBtn">
+        <span class="play-triangle">▶</span> ENTER THE RUINS
+      </button>
+      <p class="start-hint">SPACE 播放/暂停 · 1-4 切换视觉模式 · F 全屏</p>
+    </div>
+  </div>
+
+  <!-- Bottom Control Dock -->
+  <footer class="hud-bottom" id="hudBottom">
+    <div class="dialogue-strip">
+      <span class="dialogue-asterisk">*</span>
+      <span class="dialogue-text" id="dialogueText">The shadow of the ruins looms above, filling you with determination.</span>
+    </div>
+
+    <div class="progress-section">
+      <span class="time-label" id="currentTime">0:00</span>
+      <div class="waveform-scrubber" id="scrubber" role="slider" aria-label="播放进度" tabindex="0">
+        <canvas id="waveformCanvas"></canvas>
+        <div class="playhead" id="playhead"></div>
+      </div>
+      <span class="time-label" id="durationTime">1:32</span>
+    </div>
+
+    <div class="controls-row">
+      <div class="playback-controls">
+        <button class="icon-btn primary" id="btnPlay" title="播放 / 暂停 (Space)">
+          <span id="playIcon">▶</span>
+        </button>
+        <button class="icon-btn" id="btnRestart" title="重播">⏮</button>
+        <button class="icon-btn" id="btnLoop" title="循环播放">⟳</button>
+        <div class="volume-wrap">
+          <button class="icon-btn" id="btnMute" title="静音">🔊</button>
+          <input type="range" id="volumeSlider" min="0" max="1" step="0.01" value="0.85" aria-label="音量" />
+        </div>
+      </div>
+
+      <div class="mode-switcher" role="tablist" aria-label="可视化模式">
+        <button class="mode-btn active" data-mode="soul" role="tab" aria-selected="true">
+          <span class="mode-key">1</span> SOUL
+        </button>
+        <button class="mode-btn" data-mode="pillars" role="tab" aria-selected="false">
+          <span class="mode-key">2</span> PILLARS
+        </button>
+        <button class="mode-btn" data-mode="starfield" role="tab" aria-selected="false">
+          <span class="mode-key">3</span> STARFIELD
+        </button>
+        <button class="mode-btn" data-mode="battle" role="tab" aria-selected="false">
+          <span class="mode-key">4</span> BATTLE BOX
+        </button>
+      </div>
+
+      <div class="theme-switcher" aria-label="配色主题">
+        <button class="theme-dot active" data-theme="ruins" title="Ruins Purple" style="--swatch:#9b5de5"></button>
+        <button class="theme-dot" data-theme="buttercup" title="Golden Flowers" style="--swatch:#ffd166"></button>
+        <button class="theme-dot" data-theme="waterfall" title="Waterfall Cyan" style="--swatch:#38bdf8"></button>
+        <button class="theme-dot" data-theme="core" title="CORE Amber" style="--swatch:#fb7185"></button>
+      </div>
+    </div>
+  </footer>
+
+  <audio id="audioEl" src="audio/ruins.m4a" preload="auto" crossorigin="anonymous"></audio>
+  <script src="visualizer.js"></script>
+</body>
+</html>
